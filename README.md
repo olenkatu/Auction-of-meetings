@@ -1,4 +1,4 @@
-# Auction Pipeline
+# Auction of meeting bids tracking 
 
 Daily collection of bids from Instagram auction comments, their classification, and statistics.
 
