@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auction-pipeline"
+version = "0.1.0"
+description = "Daily collection and classification of bids for an Instagram charity auction"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "google-genai",
+    "openpyxl",
+    "pandas>=2.1",
+    "python-dotenv",
+    "requests",
+    "tzdata",
+]
+
+[project.optional-dependencies]
+sheets = ["gspread>=6"]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+auction-pipeline = "auction.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
