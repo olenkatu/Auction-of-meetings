@@ -87,7 +87,6 @@ def test_deleted_bid_is_cancelled_and_later_ones_reevaluated(tmp_path):
     statuses, summary = run_rules(second)
     assert statuses == [ACCEPTED, DELETED, ACCEPTED]
     assert summary["sum_of_winners"] == 700
-    # позначка переживає Excel, навіть якщо пост наступного разу не зібрано
     save_excel(path, {"Comments": second})
     third = merge_with_master(read_master(path), comments(), set())
     assert third.set_index("comment_id")["Deleted"].to_dict() == {
