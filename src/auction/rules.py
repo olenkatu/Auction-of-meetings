@@ -24,7 +24,7 @@ def apply_rules(df: pd.DataFrame, min_step: float, deadline: datetime | None) ->
     statuses = []
     for _, bid in bids.iterrows():
         lot, amount = bid["Lot URL"], bid["Bid Amount"]
-        if bid["Deleted"] == True:  
+        if bid["Deleted"] == True:  # noqa: E712:  
             status = DELETED
         elif pd.isna(bid["_time"]):
             status = NO_TIME
