@@ -83,7 +83,8 @@ def scrape(client: InstagramClient, settings: Settings) -> tuple[pd.DataFrame, s
 
     Returns comments and the URLs of posts that were fully collected.
 
-    If a specific post fails to be collected, the process continues; existing data remains in the master dataset.
+    If a specific post fails to be collected, the process continues; 
+    existing data remains in the master dataset.
     If the list of posts cannot be retrieved, an `InstagramError` is raised.
     """
     rows = []
