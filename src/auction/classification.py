@@ -1,5 +1,7 @@
 import logging
+
 import pandas as pd
+
 from .parsing import classify_comment
 
 log = logging.getLogger(__name__)

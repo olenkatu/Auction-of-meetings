@@ -45,7 +45,7 @@ def _write(path: Path, sheets: dict[str, pd.DataFrame]) -> None:
                 for cell in row:
                     if cell.data_type == "f":
                         cell.data_type = "s"
-    os.replace(temporary, path) 
+    os.replace(temporary, path)
 
 
 def save_excel(path: Path, sheets: dict[str, pd.DataFrame], retries: int = 5) -> Path:

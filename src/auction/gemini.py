@@ -84,7 +84,7 @@ class GeminiClassifier:
                     config={"response_mime_type": "application/json"},
                 )
                 return parse_response(response.text, len(texts))
-            except Exception as error: 
+            except Exception as error:
                 log.warning("Помилка Gemini (%s/%s): %s", attempt, MAX_ATTEMPTS, error)
                 if attempt < MAX_ATTEMPTS:
                     time.sleep(min(5 * 2 ** (attempt - 1), 90))
@@ -96,5 +96,5 @@ class GeminiClassifier:
             batch = texts[start : start + self.batch_size]
             log.info("Gemini: %s-%s з %s", start + 1, start + len(batch), len(texts))
             results.extend(self._classify_batch(batch))
-            time.sleep(3)  
+            time.sleep(3)
         return results

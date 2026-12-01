@@ -1,6 +1,8 @@
 import logging
 from datetime import datetime
+
 import pandas as pd
+
 from . import sheets, storage
 from .classification import classify, merge_with_master
 from .config import KYIV_TZ, Settings
@@ -15,7 +17,9 @@ log = logging.getLogger(__name__)
 def run(settings: Settings) -> dict:
     today = datetime.now(KYIV_TZ).strftime("%Y-%m-%d")
     log.info("Run %s, lots since %s", today, settings.lot_start_date.date())
-    deadline = settings.deadline.strftime("%Y-%m-%d %H:%M") if settings.deadline else "not specified"
+    deadline = (
+        settings.deadline.strftime("%Y-%m-%d %H:%M") if settings.deadline else "not specified"
+    )
     log.info("Deadline: %s, min step: %g hrn", deadline, settings.min_step)
 
     llm = GeminiClassifier(
