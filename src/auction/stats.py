@@ -1,4 +1,5 @@
 import pandas as pd
+
 from .rules import ACCEPTED
 
 WINNER_COLUMNS = {
